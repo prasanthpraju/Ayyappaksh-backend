@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bookings",
+  "info": {
+    "singularName": "booking",
+    "pluralName": "bookings",
+    "displayName": "Booking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bookingNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "bookingDate": {
+      "type": "date",
+      "required": true
+    },
+    "devoteeName": {
+      "type": "string",
+      "required": true
+    },
+    "devoteePhone": {
+      "type": "string"
+    },
+    "bookingStatus": {
+      "type": "enumeration",
+      "enum": [
+        "PENDING",
+        "CONFIRMED",
+        "CANCELLED",
+        "COMPLETED"
+      ],
+      "default": "PENDING",
+      "required": true
+    },
+    "totalAmount": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "customerId": {
+      "type": "integer",
+      "required": false
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::booking-item.booking-item",
+      "mappedBy": "booking"
+    }
+  }
+}
