@@ -1,4 +1,3 @@
-
 import type { StrapiApp } from "@strapi/strapi/admin";
 import PaymentActions from "./components/PaymentActions";
 

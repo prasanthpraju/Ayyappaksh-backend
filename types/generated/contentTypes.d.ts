@@ -581,6 +581,89 @@ export interface ApiBookingBooking extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCommunityAdvertisementCommunityAdvertisement
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'community_advertisements';
+  info: {
+    displayName: 'Community Advertisement';
+    pluralName: 'community-advertisements';
+    singularName: 'community-advertisement';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::community-advertisement.community-advertisement'
+    > &
+      Schema.Attribute.Private;
+    media: Schema.Attribute.Media<'images' | 'videos', true> &
+      Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    targetUrl: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCommunityPostCommunityPost
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'community_posts';
+  info: {
+    description: 'Temple community posts managed by administrators';
+    displayName: 'Community Post';
+    pluralName: 'community-posts';
+    singularName: 'community-post';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    authorName: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Sri Ayyappa Kshetram'>;
+    caption: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    likeCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::community-post.community-post'
+    > &
+      Schema.Attribute.Private;
+    media: Schema.Attribute.Media<'images' | 'videos', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    shareCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCustomerCustomer extends Struct.CollectionTypeSchema {
   collectionName: 'customers';
   info: {
@@ -770,6 +853,43 @@ export interface ApiInquiryInquiry extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'NEW'>;
     subject: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLiveBroadcastLiveBroadcast
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'live_broadcasts';
+  info: {
+    displayName: 'Live Broadcast';
+    pluralName: 'live-broadcasts';
+    singularName: 'live-broadcast';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    adminBroadcastUrl: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    endTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    isVisible: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    livePageUrl: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::live-broadcast.live-broadcast'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    startTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    streamUrl: Schema.Attribute.String;
+    thumbnail: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1470,11 +1590,14 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::booking-item.booking-item': ApiBookingItemBookingItem;
       'api::booking.booking': ApiBookingBooking;
+      'api::community-advertisement.community-advertisement': ApiCommunityAdvertisementCommunityAdvertisement;
+      'api::community-post.community-post': ApiCommunityPostCommunityPost;
       'api::customer.customer': ApiCustomerCustomer;
       'api::donation.donation': ApiDonationDonation;
       'api::gallery-of-temple.gallery-of-temple': ApiGalleryOfTempleGalleryOfTemple;
       'api::gallery.gallery': ApiGalleryGallery;
       'api::inquiry.inquiry': ApiInquiryInquiry;
+      'api::live-broadcast.live-broadcast': ApiLiveBroadcastLiveBroadcast;
       'api::nakshatra.nakshatra': ApiNakshatraNakshatra;
       'api::offering.offering': ApiOfferingOffering;
       'api::payment.payment': ApiPaymentPayment;

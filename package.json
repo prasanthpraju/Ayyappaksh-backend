@@ -25,6 +25,7 @@
     "better-sqlite3": "12.11.1",
     "fs-extra": "^10.0.0",
     "jsonwebtoken": "^9.0.3",
+    "livekit-server-sdk": "^2.21.0",
     "mime-types": "^2.1.27",
     "pdfkit": "^0.21.0",
     "react": "^18.0.0",

@@ -3,29 +3,48 @@ import type { Core } from "@strapi/strapi";
 const config: Core.Config.Middlewares = [
   "strapi::logger",
   "strapi::errors",
-  "strapi::security",
+
+  {
+    name: "strapi::security",
+    config: {
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          "script-src": ["'self'", "'unsafe-inline'"],
+          "img-src": ["'self'", "data:", "blob:", "https:", "http:"],
+          "media-src": ["'self'", "data:", "blob:", "https:", "http:"],
+        },
+      },
+    },
+  },
 
   {
     name: "strapi::cors",
     config: {
-      enabled: true,
-
       origin: [
         "https://api.sriayyappakshetram.com",
         "https://sriayyappakshetram.com",
         "https://www.sriayyappakshetram.com",
-
         "http://192.168.1.9:3000",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
       ],
-
       credentials: true,
-
-      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
-
-      headers: ["Content-Type", "Authorization", "Origin", "Accept"],
-
+      methods: [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS",
+      ],
+      headers: [
+        "Content-Type",
+        "Authorization",
+        "Origin",
+        "Accept",
+      ],
       keepHeaderOnError: true,
     },
   },

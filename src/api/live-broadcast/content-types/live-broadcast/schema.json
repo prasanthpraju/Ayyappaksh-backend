@@ -1,0 +1,48 @@
+﻿{
+  "kind": "collectionType",
+  "collectionName": "live_broadcasts",
+  "info": {
+    "singularName": "live-broadcast",
+    "pluralName": "live-broadcasts",
+    "displayName": "Live Broadcast"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "startTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "endTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "streamUrl": {
+      "type": "string"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "isVisible": {
+      "type": "boolean",
+      "default": true
+    },
+    "livePageUrl": {
+      "type": "string"
+    },
+    "adminBroadcastUrl": {
+      "type": "string"
+    }
+  }
+}
